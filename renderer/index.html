@@ -10,37 +10,49 @@
   <button type="button" class="skip" id="skip-preview">Skip to preview</button>
   <header class="top">
     <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><h1>PDF Magic</h1><p>Desktop workspace</p></div></div>
-    <label class="theme">Appearance <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <div class="top-actions"><button type="button" class="primary" id="compile" aria-expanded="false" aria-controls="compiler-note">Compile</button>
+    <label class="theme">Appearance <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
   </header>
   <main>
+    <p id="compiler-note" class="compiler-note" role="status" hidden>The local Compiler adapter is not connected in this build. No files or commands were run.</p>
     <div class="layout">
-      <aside aria-label="Tools" class="tools">
-        <p class="eyebrow">Workspace</p>
-        <section aria-labelledby="viewer-title" class="tool active-tool">
-          <h2 id="viewer-title">Viewer</h2><p>Try the viewer with a built-in PDF.</p>
-          <button type="button" id="sample" class="primary">View built-in sample</button>
-        </section>
-        <section aria-labelledby="opener-title" class="tool">
-          <h2 id="opener-title">Opener</h2><p id="opener-note">No scanner is connected. A selected file stays unopened.</p>
-          <button type="button" id="choose" aria-describedby="opener-note">Choose a PDF</button>
-        </section>
-        <section aria-labelledby="compiler-title" class="tool">
-          <h2 id="compiler-title">Compiler</h2><p>Not connected in this build.</p>
-        </section>
-      </aside>
+      <section id="library" class="library" aria-labelledby="library-title">
+        <div class="library-heading"><div><p class="eyebrow">Local collection</p><h2 id="library-title">PDF library</h2></div></div>
+        <div id="library-drop" class="library-drop">
+          <button type="button" id="library-choose">Import PDFs</button>
+          <p>Or drop up to 8 PDFs here. Originals stay where they are.</p>
+        </div>
+        <div class="category-toolbar">
+          <label>Category <select id="category-filter"><option value="all">All PDFs</option></select></label>
+          <details id="category-setup">
+            <summary>New category</summary>
+            <form id="library-folder" class="library-form">
+              <label for="folder-name">Category name</label>
+              <input id="folder-name" maxlength="120" required>
+              <button type="submit">Create</button>
+            </form>
+          </details>
+        </div>
+        <p id="library-status" class="library-status" role="status" aria-live="polite"></p>
+        <div id="library-contents"></div>
+        <div class="library-sample"><button type="button" id="sample" aria-pressed="false">Preview built-in sample</button></div>
+      </section>
       <section id="workspace" tabindex="-1" aria-labelledby="preview-title" class="preview">
         <div class="preview-bar">
-          <div><p class="eyebrow">Viewer</p><h2 id="preview-title">Document preview</h2></div>
+          <div><p class="eyebrow">Details</p><h2 id="preview-title">Document preview</h2></div>
+          <div class="preview-actions"><button id="open-viewer" type="button" aria-describedby="status" disabled>Open in Viewer</button>
+          <button id="close-viewer" type="button" hidden>Back to library</button>
           <label class="zoom">Zoom
             <select id="zoom" disabled>
               <option value="fit">Fit</option><option value="actual">100%</option><option value="large">150%</option><option value="largest">200%</option>
             </select>
-          </label>
+          </label></div>
         </div>
         <div id="surface" class="surface" data-zoom="fit" tabindex="0" role="region" aria-label="PDF page">
-          <div id="empty" class="empty"><span class="page-icon" aria-hidden="true">▤</span><h3 id="preview-state">No document open</h3><p id="preview-detail">Choose “View built-in sample” to see a page without selecting a personal file.</p></div>
+          <div id="empty" class="empty"><span class="page-icon" aria-hidden="true">▤</span><h3 id="preview-state">Select a PDF</h3><p id="preview-detail">Choose a document cover for details, or preview the built-in sample.</p><p id="preview-meta"></p></div>
           <canvas id="page" aria-label="Rendered sample PDF page" hidden></canvas>
         </div>
+        <label id="move-control" class="preview-move" hidden>Move to category <select id="category-move"></select></label>
         <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Ready. No personal file is open.</p>
       </section>
     </div>
