@@ -1,3 +1,5 @@
+import { makeCompileWorkflow } from "./compile-workflow.mjs";
+import { makeLocalCompiler } from "./local-compiler.mjs";
 import { app, BrowserWindow, dialog, ipcMain, protocol, session } from "electron";
 import { isAbsolute, join } from "node:path";
 import { createLibrary } from "./library.js";
@@ -58,6 +60,35 @@ if (primary) app.whenReady().then(async () => {
     try { return await execute(event, ...args); } catch { return { error: true }; }
   });
   const none = args => !args.length;
+  const compiler = makeLocalCompiler(process.env.PDF_MAGIC_ENABLE_COMPILER === "1" ? {
+    root: process.env.PDF_MAGIC_COMPILER_ROOT,
+    interpreter: process.env.PDF_MAGIC_COMPILER_PYTHON,
+    interpreterSha256: process.env.PDF_MAGIC_COMPILER_PYTHON_SHA256
+  } : {});
+  const compile = makeCompileWorkflow({
+    ...compiler,
+    chooseMarkdown: async () => {
+      const result = await dialog.showOpenDialog(window, {
+        title: "Choose Markdown to compile",
+        filters: [{name:"Markdown documents", extensions:["md","markdown"]}],
+        properties: ["openFile"]
+      });
+      return result.canceled ? null : result.filePaths[0];
+    },
+    chooseOutput: async () => {
+      const result = await dialog.showSaveDialog(window, {
+        title: "Save a new PDF", defaultPath: "Compiled.pdf",
+        filters: [{name:"PDF documents", extensions:["pdf"]}]
+      });
+      return result.canceled ? null : result.filePath;
+    }
+  });
+  libraryHandler("magic:compile", none, async () => {
+    if (picking) return {status:"busy"};
+    picking = true;
+    try { return await compile(); } finally { picking = false; }
+  });
+
   libraryHandler("magic:library-list", none, async () => ({ catalog: await library.list() }));
   libraryHandler("magic:library-folder", args => args.length === 1 && typeof args[0] === "string" &&
     args[0].length <= 120, async (_event, name) => ({ catalog: await library.folder(name) }));

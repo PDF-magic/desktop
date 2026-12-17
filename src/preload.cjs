@@ -1,5 +1,6 @@
 const { contextBridge, ipcRenderer, webUtils } = require("electron");
 contextBridge.exposeInMainWorld("magicDesktop", {
+  compile: () => ipcRenderer.invoke("magic:compile"),
   sample: () => ipcRenderer.invoke("magic:sample"),
   choose: () => ipcRenderer.invoke("magic:choose"),
   libraryList: () => ipcRenderer.invoke("magic:library-list"),

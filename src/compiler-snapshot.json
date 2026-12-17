@@ -1,0 +1,362 @@
+{
+  "commit": "ff14571af1f1bd03080d7d89e221aa4b85a35008",
+  "files": {
+    ".github/workflows/ci.yml": [
+      1070,
+      "a927ce69fc072b8f1cfc90abaf0599cc01d1fabe9473790f551e8798dc17d1c8"
+    ],
+    ".github/workflows/pdfa4.yml": [
+      2637,
+      "3e7c680f8e7edff4e6e32dbda33cfca6c1dab9dddc2d5d7856d2e1211e5362a4"
+    ],
+    ".gitignore": [
+      19,
+      "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793"
+    ],
+    "LICENSE": [
+      34515,
+      "e507270f396d1ac97d8fb12a4a8c8ffa08fb494026427ebd5e7db7d66bdee411"
+    ],
+    "README.md": [
+      32530,
+      "a135585a7ccd8401c7dff668cdc004cea588aec331a0f35c69129072d0073785"
+    ],
+    "app.py": [
+      24107,
+      "954001082bccd712a250c7b5b4ee296134e626d68e6bff9e6f017c0b6a71f451"
+    ],
+    "assets/compilerIllustration.png": [
+      795607,
+      "b571d005d73267e537a73a5f6fc30ad35f446934106b3d9efbd6ba20bca5a1e0"
+    ],
+    "assets/gfdl1.3.txt": [
+      22791,
+      "d024962f1f4966c102b40d9fd9cc834a3f0b3c1397b41444b7cd7925640dc929"
+    ],
+    "assets/twemoji/72x72.zip": [
+      4673568,
+      "c69487b92e51add37e4a48c51d8384e3587e088964f449768567d0838297ac09"
+    ],
+    "assets/twemoji/LICENSE-GRAPHICS": [
+      18524,
+      "8ae9438818c26e4873b91d8c6ad620526c011e27e125677f13031eda903f007c"
+    ],
+    "assets/twemoji/README.md": [
+      553,
+      "9d7549f42279574045c379b381db280a34fd99aad47d57b85bfbb569644293d9"
+    ],
+    "compiler/__init__.py": [
+      37,
+      "eac611079a164e11cab10042f5878ba85172f58ed4265c60f149bf439ba20a2d"
+    ],
+    "compiler/configuredRenderer.py": [
+      39314,
+      "ac7fa40080d8c43bb31fcac959b1250a292a447f5a7d2b24eafc3e6be88bf94a"
+    ],
+    "compiler/documentAssets.py": [
+      5941,
+      "390489df6ede0f96be500c1b6175e8a39afc6305b40c695cc673c47c810803c1"
+    ],
+    "compiler/emojiRenderer.py": [
+      7856,
+      "95a15c1b0d57ab3a1dde9dfb3ed31e9446513d8b3f678a49d8ddb4477ab6a6f9"
+    ],
+    "compiler/emojiUnicode.py": [
+      5183,
+      "1a07f436d09744e5015d35d06479c0211c9064eff2ba3840b9e664bac05d24d2"
+    ],
+    "compiler/firstPageLayout.py": [
+      18856,
+      "39849d4a14205fc4282d263e2e67eb592d707ef96b66ad94506711e3ec696b9b"
+    ],
+    "compiler/frontmatter.py": [
+      1625,
+      "d35dc368ed2bffe877206809fe21b56dcebf74149c76dc4c4e1dd0335e7d97ea"
+    ],
+    "compiler/legalStyleValidator.py": [
+      5257,
+      "5f22845af7af7a94557dbfd50f7919f6f98c7035221c5835d3ff53fcf7e79d1a"
+    ],
+    "compiler/markdownFootnotes.py": [
+      2274,
+      "52ebdbe09a940388b004f7a17e75e1935a1694727534c4b8a0f0868b81c47925"
+    ],
+    "compiler/markdownFormatter.py": [
+      2876,
+      "7be556cc7b7d6e35458c0a462051a46a7078568a45eb0a72da2a4255ae8ee2c1"
+    ],
+    "compiler/pageBreaks.py": [
+      2287,
+      "a807e484aedbed27e5bd71a32606a1b47bb2d47ee57a2bc12023c9da5a8e7289"
+    ],
+    "compiler/pdfa4Export.py": [
+      8328,
+      "c2bbc0c84fa71047c4cc64bf5fe3ee65e7c2e2c4d9e4a4da1b63673c90504e0d"
+    ],
+    "compiler/signatureLayout.py": [
+      3770,
+      "6a43b13f70fa2eb0f7b47a77a60af285e606bc1ecb011a127e3f144a8a0ed0b1"
+    ],
+    "compiler/typographyRenderer.py": [
+      34505,
+      "dde096c13a8dac5255681abb305cf74527542c5d51b1cf16db2d154d0378f045"
+    ],
+    "compiler/urlValidator.py": [
+      8394,
+      "c98400a4cb37794f7bc3c81f012cbe7656f5194cbf4981247afb2c6c5761142f"
+    ],
+    "compiler/wordExport.py": [
+      8505,
+      "883dd140b34babe871188654d85685d2d6577cd1a66d5bc685924c38115c1e2c"
+    ],
+    "docs/emojiText.md": [
+      1089,
+      "685c5f05ad5e8cd4375dadec07c8b13cec549f4c6c27835f329aa551f46db41d"
+    ],
+    "docs/emojiTextPlan.md": [
+      1628,
+      "3e83520266a19c1c1ed3b462125ff972d72afdbee5605f1e3f7ce9057e83407b"
+    ],
+    "pdfCompiler.py": [
+      74078,
+      "d5cadabe6b1d1ca66dbf246121fe53246d3c00a211461b97426f2567ee6384d6"
+    ],
+    "requirements.txt": [
+      64,
+      "8655b6b1120f15073b98686142f152393e766d3bce6a39e6a5b735e3308af817"
+    ],
+    "tests/configuration.test.cjs": [
+      14306,
+      "5f32a807d687b7260a9fcc097f6a5983fadbb0506bc7cccf54f5690d6ed29bf7"
+    ],
+    "tests/markdownDownload.test.cjs": [
+      8496,
+      "f4df71bd96d68040f8cbf523445cb3aa70c69d0cbfc5e61cab2d20139062cded"
+    ],
+    "tests/renderProgress.test.cjs": [
+      5211,
+      "497d8012c13c7f2f8a62577fc38cadb441220637a328c1653ae4ab1788a7cab1"
+    ],
+    "tests/testAdmonitions.py": [
+      6632,
+      "eec4a5e27a0e50e291b934fa19aa9bc2ec1636f83cbda0da8208364a8bf364bb"
+    ],
+    "tests/testConfiguration.py": [
+      2703,
+      "a622d7a0d7265b6ac11d8b29c4bc9799cd69162da780a0466d81eb9f65190387"
+    ],
+    "tests/testConfiguredRenderer.py": [
+      2369,
+      "7d2b5774de5079662e43a0960af0dc05d491b3b5bc33d17f32eaaf1b747c2c78"
+    ],
+    "tests/testDocumentImages.py": [
+      9017,
+      "3aada0510fbcd9085ad28ed5b9a03b5b38d61dd84e4055d0e0566adf0f317844"
+    ],
+    "tests/testEmojiRenderer.py": [
+      6234,
+      "f75d6b2883983afe6b4bee481de1aa36f1d0063d4dfd27f74eb9d5e730daee51"
+    ],
+    "tests/testEndnotePlacement.py": [
+      3249,
+      "0d20da8d2a4a1a26922135bf795f5106f31fd7ce27f080fa025ddad2d4ddeac0"
+    ],
+    "tests/testFirstPageLayout.py": [
+      3032,
+      "81385a63c7ac1cdbc55bdc0a0b7d5c9da0491103ac55113e46ef3655865e7605"
+    ],
+    "tests/testFootnoteNumberReferences.py": [
+      11702,
+      "03ceb9f1d6f11ef2b5c12ea1d567da04446f5ac344b61a2d31ea892e12eb4b82"
+    ],
+    "tests/testFrontmatter.py": [
+      3629,
+      "8558ef49e80970aa1b4c7add766458302e0c32f7d1395ae03ef40e5f2ae4624a"
+    ],
+    "tests/testHeadersFooters.py": [
+      9120,
+      "113d1fbc7a65849b0b5f522c227503ad0fb7a5e6678b93b72e8ee506cab4d024"
+    ],
+    "tests/testHorizontalRules.py": [
+      1898,
+      "689f8291071bf226effb01be1fb2bca5097cf11dbeee45847fa1ffe9a0ce7c25"
+    ],
+    "tests/testInlineCode.py": [
+      5768,
+      "9408b4b7d3e2eda0fbef9b4f5258c26238e45e494c0e25040a092b36dac7e8b5"
+    ],
+    "tests/testLegalStyleValidator.py": [
+      2782,
+      "cdbd75e39a9deb23e0430a45ea935740557c95f96aa3e2d04471ed33923eee2d"
+    ],
+    "tests/testLetterheadLayout.py": [
+      5239,
+      "0900f542dc2cd0e06e05c65b477a5a584a870d4b552c797bf3488d45656fd426"
+    ],
+    "tests/testLetterheadPresets.py": [
+      3376,
+      "4ef1fc8c4262830e93a89aa3e2a3c7413555729b37f4d3e0567dc27d09701bae"
+    ],
+    "tests/testLicensing.py": [
+      2946,
+      "431c311ce068b79c4b1ff83c80ffd7693bd94b875de0f18933689a3975d5ed59"
+    ],
+    "tests/testMarkdownFormatter.py": [
+      7148,
+      "2c1fcd04fdfc2d500c2edbb3f7850f85e3e86dcfb999e2df7077e11d1741bffc"
+    ],
+    "tests/testMarkdownImageLayout.py": [
+      4526,
+      "e77eea90abbb30bae69b3039d0414867984b6067a6f407a3b11191affbebc024"
+    ],
+    "tests/testMetadata.py": [
+      5267,
+      "b62415935d1e5a389e5c5e399578c7ba9182020409a058dcb5815fedc3636675"
+    ],
+    "tests/testMultilineFootnotes.py": [
+      3292,
+      "0946ae1fa4220b4c11c9b0520c55f0e1752fe22de64d2945435920050b303922"
+    ],
+    "tests/testNestedLists.py": [
+      3067,
+      "d72393560ea939edf4e82d89a2b33b76be9de6c0092bcfedbb85dc12c81c3776"
+    ],
+    "tests/testOutlineHeadings.py": [
+      9472,
+      "df916a06420fee7a42da9994f6ba4d9756dadf37b543998369b7d0a0ab4ff2c4"
+    ],
+    "tests/testPageBreaks.py": [
+      2742,
+      "697e35a735487d0dc259571e792a2994b61fd75acf4b5f4cbf8e3d24099a3783"
+    ],
+    "tests/testPastedMarkdown.py": [
+      2682,
+      "5c8c858fc358ed86619c3cf9721a0e699c61aef80f8a9e4aca055d4460fd9600"
+    ],
+    "tests/testPdfa4Export.py": [
+      7340,
+      "4e14309c544950dd3a55b53fd47ea670c92b689c00c7e059ceab7e37e4def975"
+    ],
+    "tests/testPlaintextLinks.py": [
+      5221,
+      "9b2df65f1acd257dcdaf5a597265119197c68d1a9e7898c7a45f778c35423766"
+    ],
+    "tests/testPreviousPdfMetadata.py": [
+      5637,
+      "d86b573a38b415d13a3ae65febf742f3200a8032ed709fc974350dacbf79cb47"
+    ],
+    "tests/testQuotations.py": [
+      20906,
+      "76d321ec32929e8102a77ecf8056c63105a16909db994d10b6fdd474c54efc44"
+    ],
+    "tests/testRenderStyles.py": [
+      10797,
+      "912ffcc2d82e7cdafc90026335c5f297a7fbd670127c66bce3fc6fe1eb719515"
+    ],
+    "tests/testSectionCrossrefs.py": [
+      3861,
+      "2bb7b0dbbc516fc5928d859c13456ad87fdd705da691c3b1617bb47297915134"
+    ],
+    "tests/testSectionsToc.py": [
+      11823,
+      "fcafa4c1eff69ef93fcfcfe3ba14c06269434c73d264eaa0471ff502a1bde08d"
+    ],
+    "tests/testSignatureLayout.py": [
+      4283,
+      "8d1f2c3ff82fb8262201571cfa8b5da2c0a92f564cb21fcfad1cb8166a4d0245"
+    ],
+    "tests/testSignatureSection.py": [
+      15860,
+      "2e30d728ab63201ee88006d661befb8b4158cc3b6e1ab89a5ae452c7e48cec63"
+    ],
+    "tests/testSmartQuotes.py": [
+      742,
+      "2e8a52b0807fbef6f4af5312c882a0e1f8ce2ca95c7c3688a6b724f6c7c9c64e"
+    ],
+    "tests/testTypographyRenderer.py": [
+      8888,
+      "42f1d0fc7c482ce66b5e95080ca13843703808c4380b9c289ac5ce5c6d1812e6"
+    ],
+    "tests/testUrlValidator.py": [
+      3883,
+      "4460ac3efbaac4d076ef736c8af01c2ed4bbde7abfcefb95693df4e1767fc3ec"
+    ],
+    "tests/testWebPreflight.py": [
+      1665,
+      "cf370972970834ce9242189010716d4973d5c2d400e8df148f5c80367d31fcd4"
+    ],
+    "tests/testWebSmartQuotes.py": [
+      1346,
+      "1d825f6cd8f16d019e527210fc33ca8bb8ae975cd088c0d547ce86ed34afeca8"
+    ],
+    "tests/testWordExports.py": [
+      3341,
+      "a9a79a4334a5b4fff2bb00162e9d39d1bddb74da0230a6cae613d00c16a7665c"
+    ],
+    "tests/test_hyphenation.py": [
+      1874,
+      "7d8032087f288f60c4aa05d0c0e3d301ef6cfabbf7334d8c88bc538266bb7372"
+    ],
+    "vercel.json": [
+      249,
+      "53ae30fb108889ec2c32ef78206d7d7b7018325f9ed1fcdd0583142c0c841710"
+    ],
+    "web/index.html": [
+      77189,
+      "0adc2365f1c248206f8982b2b9f2e5fdfc86d1ad3b45013ace3f5943a4e97735"
+    ],
+    "web/static/configuration.js": [
+      11740,
+      "67128afae762b8e496189cd0242d0ca9028da5a464ea7a31f535ae1cc190d4fb"
+    ],
+    "web/static/documentFolder.js": [
+      1253,
+      "d54266e6842a34acae4742394e09a8bed8ddffb4643d11ce7799f497fea8f08b"
+    ],
+    "web/static/emojiStyles.js": [
+      1481,
+      "1c05d23404ee509bbe1da3144a0a0efce4ef6fe2e8e1cd889c20615f4822c791"
+    ],
+    "web/static/imageAttachments.js": [
+      1339,
+      "d3cb5a6c7f0e62095795adfed0a7bd3aa4fc00ad970202a54813ede65aa8cb2c"
+    ],
+    "web/static/letterheadLayout.js": [
+      11893,
+      "219f9e0860441b636b2c94cc3051322964485aa395461bd34d341c552073affd"
+    ],
+    "web/static/letterheadPresets.js": [
+      2271,
+      "38525c103e8a0def6672a8183e914520615247cc75baea43aac8d755dff22646"
+    ],
+    "web/static/letterheads/blocktransferLogo.png": [
+      347197,
+      "f5f8430579804e57555c666ccbfeb80eec5fcae2bca8cba8457a21007c79084c"
+    ],
+    "web/static/letterheads/whydrsLogo.svg": [
+      2859,
+      "0466dca2767a4febed7b4216e15483fe661ea9321f4f3b667d9569d135e0cd3a"
+    ],
+    "web/static/logo.svg": [
+      602,
+      "4f677dbdbf3055a349247d1947d6622171fffb9cbe020666ac988e54465cb16a"
+    ],
+    "web/static/markdownDownload.js": [
+      1667,
+      "d96bc8999aeca39ec4746964dedf5114ca4ec12d884d84b7b720bdd35796c603"
+    ],
+    "web/static/metadataInheritance.js": [
+      1818,
+      "6117f31a682d643e90932d84fa4e1bd563d8fb99949972e8cd43a5eab7f433d0"
+    ],
+    "web/static/plainLinkOptions.js": [
+      530,
+      "995516abae89a2e51d9f18e9caa2922f1e7e003e652379b897d70f86ac3e812f"
+    ],
+    "web/static/renderStyles.js": [
+      790,
+      "11cd543df43290f280efa0a87486fa57889b7ee58c19ee4f834cced82b930ba8"
+    ]
+  }
+}
+

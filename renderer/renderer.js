@@ -22,9 +22,25 @@ let sampleRender;
 let selectionVersion = 0;
 
 document.getElementById("skip-preview").addEventListener("click", () => workspace.focus());
-compile.addEventListener("click", () => {
-  compilerNote.hidden = !compilerNote.hidden;
-  compile.setAttribute("aria-expanded", String(!compilerNote.hidden));
+compile.addEventListener("click", async () => {
+  compile.disabled = true;
+  compilerNote.hidden = false;
+  compile.setAttribute("aria-expanded", "true");
+  compilerNote.textContent = "Preparing local export…";
+  try {
+    const result = await window.magicDesktop.compile();
+    const messages = {
+      saved: "PDF saved. The app did not open it.",
+      canceled: "Export canceled.",
+      busy: "Another file operation is already in progress.",
+      "compiler-unavailable": "Local Compiler is not configured. See the setup instructions in the project README.",
+      "already-exists": "That file already exists. Choose a new filename to leave it unchanged.",
+      "compile-failed": "Local export failed. Check the verified Compiler installation and use a small Markdown document without links or images."
+    };
+    compilerNote.textContent = messages[result?.status] || messages["compile-failed"];
+  } catch {
+    compilerNote.textContent = "Local export failed. No PDF was opened.";
+  } finally { compile.disabled = false; }
 });
 theme.addEventListener("change", () => {
   if (theme.value === "light" || theme.value === "dark") document.documentElement.dataset.theme = theme.value;
