@@ -98,6 +98,7 @@ sample.addEventListener("click", async () => {
   const version = ++selectionVersion;
   selected = { kind: "sample" };
   selectCover(sample);
+  moveControl.hidden = true;
   if (matchMedia("(max-width: 40rem)").matches) workspace.focus();
   metadata.textContent = "";
   surface.setAttribute("aria-busy", "true");
@@ -124,106 +125,141 @@ sample.addEventListener("click", async () => {
 });
 
 const libraryChoose = document.getElementById("library-choose");
+const categoryFilter = document.getElementById("category-filter");
+const categorySetup = document.getElementById("category-setup");
 const libraryFolder = document.getElementById("library-folder");
 const folderName = document.getElementById("folder-name");
 const libraryStatus = document.getElementById("library-status");
 const libraryContents = document.getElementById("library-contents");
+const categoryMove = document.getElementById("category-move");
+const moveControl = document.getElementById("move-control");
+let catalog;
+let filter = "all";
 
-function paintLibrary(catalog) {
-  const groups = [{ id: null, name: "Unfiled" }, ...catalog.folders];
+function categoryOptions(control, options, value) {
+  control.replaceChildren();
+  for (const { id, name } of options) {
+    const option = document.createElement("option");
+    option.value = id;
+    option.textContent = name;
+    control.append(option);
+  }
+  control.value = value;
+}
+function categories() {
+  return [{ id: "", name: "Uncategorized" }, ...catalog.folders];
+}
+function paintLibrary() {
+  const groups = categories();
+  categoryOptions(categoryFilter, [{ id: "all", name: "All PDFs" }, ...groups], filter);
+  const visible = catalog.documents.filter(doc => filter === "all" || (doc.folderId ?? "") === filter);
   libraryContents.replaceChildren();
-  for (const group of groups) {
-    const section = document.createElement("section");
-    section.className = "library-group";
-    const heading = document.createElement("h3");
-    heading.textContent = group.name;
-    section.append(heading);
-    const documents = catalog.documents.filter(doc => doc.folderId === group.id);
-    if (!documents.length) {
-      const note = document.createElement("p");
-      note.textContent = "No PDFs in this folder.";
-      section.append(note);
-    } else {
-      const list = document.createElement("ul");
-      list.className = "document-cards";
-      for (const doc of documents) {
-        const item = document.createElement("li");
-        item.className = "document-card";
-        const artwork = document.createElement("button");
-        artwork.type = "button";
-        artwork.className = "document-artwork document-cover";
-        artwork.setAttribute("aria-label", "Preview " + doc.name);
-        artwork.setAttribute("aria-controls", "workspace");
-        artwork.setAttribute("aria-pressed", String(selected?.id === doc.id));
-        artwork.addEventListener("click", () => {
-          previewImported(doc, group.name, artwork);
-          if (matchMedia("(max-width: 40rem)").matches) workspace.focus();
-        });
-        const glyph = document.createElement("span");
-        glyph.className = "document-glyph";
-        glyph.setAttribute("aria-hidden", "true");
-        glyph.textContent = "PDF";
-        artwork.append(glyph);
-        const details = document.createElement("div");
-        details.className = "document-details";
-        const name = document.createElement("h4");
-        name.textContent = doc.name;
-        const metadata = document.createElement("p");
-        metadata.textContent = group.name + " · " + formatSize(doc.bytes);
-        const badge = document.createElement("p");
-        badge.className = "document-badge";
-        badge.textContent = "Unverified · No preview";
-        details.append(name, metadata, badge);
-        const moveTo = document.createElement("select");
-        moveTo.setAttribute("aria-label", "Move " + doc.name + " to folder");
-        moveTo.dataset.documentId = doc.id;
-        for (const folder of groups) {
-          const option = document.createElement("option");
-          option.value = folder.id ?? "";
-          option.textContent = folder.name;
-          moveTo.append(option);
-        }
-        moveTo.value = doc.folderId ?? "";
-        moveTo.disabled = groups.length < 2;
-        moveTo.addEventListener("change", async () => {
-          moveTo.disabled = true;
-          const result = await window.magicDesktop.libraryMove(doc.id, moveTo.value || null).catch(() => null);
-          if (showLibraryResult(result, "PDF moved.", "Could not move this PDF.")) {
-            Array.from(libraryContents.querySelectorAll("select")).find(select => select.dataset.documentId === doc.id)?.focus();
-          } else {
-            moveTo.disabled = false;
-            moveTo.value = doc.folderId ?? "";
-          }
-        });
-        const label = document.createElement("label");
-        label.className = "document-move";
-        label.append("Move to", moveTo);
-        item.append(artwork, details, label);
-        if (selected?.id === doc.id) previewImported(doc, group.name, artwork);
-        list.append(item);
-      }
-      section.append(list);
+  if (!visible.length) {
+    const note = document.createElement("p");
+    note.className = "library-empty";
+    note.textContent = filter === "all" ? "No PDFs yet. Import a PDF to start your library." : "No PDFs in this category.";
+    libraryContents.append(note);
+  } else {
+    const list = document.createElement("ul");
+    list.className = "document-cards";
+    for (const doc of visible) {
+      const item = document.createElement("li");
+      item.className = "document-card";
+      const artwork = document.createElement("button");
+      artwork.type = "button";
+      artwork.className = "document-artwork document-cover";
+      artwork.setAttribute("aria-label", "Preview " + doc.name);
+      artwork.setAttribute("aria-controls", "workspace");
+      artwork.setAttribute("aria-pressed", String(selected?.id === doc.id));
+      const category = groups.find(group => group.id === (doc.folderId ?? "")).name;
+      artwork.addEventListener("click", () => {
+        previewImported(doc, category, artwork);
+        updateCategoryControl(doc);
+        if (matchMedia("(max-width: 40rem)").matches) workspace.focus();
+      });
+      const glyph = document.createElement("span");
+      glyph.className = "document-glyph";
+      glyph.setAttribute("aria-hidden", "true");
+      glyph.textContent = "PDF";
+      artwork.append(glyph);
+      const details = document.createElement("div");
+      details.className = "document-details";
+      const name = document.createElement("h4");
+      name.textContent = doc.name;
+      const metadata = document.createElement("p");
+      metadata.textContent = category + " · " + formatSize(doc.bytes);
+      const badge = document.createElement("p");
+      badge.className = "document-badge";
+      badge.textContent = "Unverified";
+      details.append(name, metadata, badge);
+      item.append(artwork, details);
+      list.append(item);
     }
-    libraryContents.append(section);
+    libraryContents.append(list);
   }
 }
-
-function showLibraryResult(result, success, failure) {
+function updateCategoryControl(doc) {
+  moveControl.hidden = false;
+  categoryOptions(categoryMove, categories(), doc.folderId ?? "");
+  categoryMove.disabled = !catalog.folders.length;
+}
+function acceptCatalog(result, message, failure, nextFilter) {
   if (result?.catalog) {
-    paintLibrary(result.catalog);
-    libraryStatus.textContent = success;
+    catalog = result.catalog;
+    if (nextFilter !== undefined) filter = nextFilter;
+    if (filter !== "all" && !categories().some(category => category.id === filter)) filter = "all";
+    paintLibrary();
+    libraryStatus.textContent = message;
     return true;
   }
   libraryStatus.textContent = result?.cancelled ? "No files selected." : failure;
   return false;
 }
-const importError = "Could not import these files. Select up to 8 PDFs under 32 MiB each. Nothing was imported.";
+categoryFilter.addEventListener("change", () => {
+  if (!catalog) return;
+  filter = categoryFilter.value;
+  paintLibrary();
+});
+categoryMove.addEventListener("change", async () => {
+  if (selected?.kind !== "imported") return;
+  const id = selected.id;
+  const before = catalog.documents.find(doc => doc.id === id);
+  const destination = categoryMove.value;
+  categoryMove.disabled = true;
+  try {
+    const result = await window.magicDesktop.libraryMove(id, destination || null);
+    if (!acceptCatalog(result, "PDF moved.", "Could not move this PDF.", filter === "all" ? "all" : destination)) {
+      if (selected?.id === id) status.textContent = "Could not move this PDF.";
+      return;
+    }
+    if (selected?.id === id) {
+      const moved = catalog.documents.find(doc => doc.id === id);
+      const category = categories().find(group => group.id === (moved.folderId ?? "")).name;
+      const cover = Array.from(libraryContents.querySelectorAll(".document-cover"))
+        .find(button => button.getAttribute("aria-pressed") === "true");
+      previewImported(moved, category, cover);
+      status.textContent = "Moved to " + category + ". This PDF is still unverified.";
+    }
+  } catch {
+    libraryStatus.textContent = "Could not move this PDF.";
+    if (selected?.id === id) status.textContent = "Could not move this PDF.";
+  }
+  finally {
+    if (selected?.id === id) {
+      updateCategoryControl(catalog.documents.find(doc => doc.id === id) ?? before);
+      if (document.activeElement === document.body) categoryMove.focus();
+    }
+  }
+});
+const importError = "Could not import files. Choose up to 8 PDFs, at most 32 MiB each. No files were added.";
+function onImport(result) {
+  acceptCatalog(result, "PDFs added to Uncategorized.", importError, filter === "all" ? "all" : "");
+}
 libraryChoose.addEventListener("click", async () => {
   libraryChoose.disabled = true;
   libraryStatus.textContent = "Waiting for the file chooser.";
-  try {
-    showLibraryResult(await window.magicDesktop.libraryChoose(), "PDFs copied to Unfiled.", importError);
-  } catch { libraryStatus.textContent = importError; }
+  try { onImport(await window.magicDesktop.libraryChoose()); }
+  catch { libraryStatus.textContent = importError; }
   finally {
     libraryChoose.disabled = false;
     if (document.activeElement === document.body) libraryChoose.focus();
@@ -232,17 +268,30 @@ libraryChoose.addEventListener("click", async () => {
 libraryFolder.addEventListener("submit", async event => {
   event.preventDefault();
   const button = libraryFolder.querySelector("button");
+  const name = folderName.value.trim();
   if (button.disabled) return;
+  if (["uncategorized", "all pdfs"].includes(name.toLowerCase())) {
+    libraryStatus.textContent = "Choose a different category name.";
+    folderName.focus();
+    return;
+  }
   button.disabled = true;
   try {
-    const result = await window.magicDesktop.libraryFolder(folderName.value);
-    if (showLibraryResult(result, "Folder created.", "Could not create the folder. Choose a unique name.")) folderName.value = "";
-  } catch { libraryStatus.textContent = "Could not create the folder."; }
-  finally { button.disabled = false; folderName.focus(); }
+    const result = await window.magicDesktop.libraryFolder(name);
+    if (acceptCatalog(result, "Category created.", "Could not create the category. Use a unique name.",
+      result?.catalog?.folders.at(-1)?.id)) {
+      folderName.value = "";
+      categorySetup.open = false;
+      categoryFilter.focus();
+      if (selected?.kind === "imported") updateCategoryControl(catalog.documents.find(doc => doc.id === selected.id));
+    }
+  } catch { libraryStatus.textContent = "Could not create the category."; }
+  finally {
+    button.disabled = false;
+    if (categorySetup.open && document.activeElement === document.body) folderName.focus();
+  }
 });
-if (window.magicDesktop?.libraryList) {
-  window.magicDesktop.onLibraryDrop(result => showLibraryResult(result, "PDFs copied to Unfiled.", importError));
-  void window.magicDesktop.libraryList().then(result =>
-    showLibraryResult(result, "", "This library could not be read. No files were changed."),
-  () => { libraryStatus.textContent = "This library could not be read."; });
-}
+window.magicDesktop.onLibraryDrop(onImport);
+void window.magicDesktop.libraryList().then(result =>
+  acceptCatalog(result, "", "This library could not be read. No files were changed."),
+() => { libraryStatus.textContent = "This library could not be read."; });

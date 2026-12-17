@@ -19,15 +19,20 @@
       <section id="library" class="library" aria-labelledby="library-title">
         <div class="library-heading"><div><p class="eyebrow">Local collection</p><h2 id="library-title">PDF library</h2></div></div>
         <div id="library-drop" class="library-drop">
-          <p><strong>Drop up to 8 PDFs here</strong></p>
-          <p>Files are copied into this app. Originals stay where they are. Library copies are unverified and cannot be opened here yet.</p>
-          <button type="button" id="library-choose">Choose PDFs to copy</button>
+          <button type="button" id="library-choose">Import PDFs</button>
+          <p>Or drop up to 8 PDFs here. Originals stay where they are.</p>
         </div>
-        <form id="library-folder" class="library-form">
-          <label for="folder-name">New folder</label>
-          <input id="folder-name" maxlength="120" required>
-          <button type="submit">Create folder</button>
-        </form>
+        <div class="category-toolbar">
+          <label>Category <select id="category-filter"><option value="all">All PDFs</option></select></label>
+          <details id="category-setup">
+            <summary>New category</summary>
+            <form id="library-folder" class="library-form">
+              <label for="folder-name">Category name</label>
+              <input id="folder-name" maxlength="120" required>
+              <button type="submit">Create</button>
+            </form>
+          </details>
+        </div>
         <p id="library-status" class="library-status" role="status" aria-live="polite"></p>
         <div id="library-contents"></div>
         <div class="library-sample"><button type="button" id="sample" aria-pressed="false">Preview built-in sample</button></div>
@@ -47,6 +52,7 @@
           <div id="empty" class="empty"><span class="page-icon" aria-hidden="true">▤</span><h3 id="preview-state">Select a PDF</h3><p id="preview-detail">Choose a document cover for details, or preview the built-in sample.</p><p id="preview-meta"></p></div>
           <canvas id="page" aria-label="Rendered sample PDF page" hidden></canvas>
         </div>
+        <label id="move-control" class="preview-move" hidden>Move to category <select id="category-move"></select></label>
         <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Ready. No personal file is open.</p>
       </section>
     </div>
