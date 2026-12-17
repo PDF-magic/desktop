@@ -1,18 +1,51 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PDF Magic Desktop</title><link rel="stylesheet" href="./style.css"></head>
-<body><main>
-<h1>PDF Magic Desktop</h1>
-<p>Local tools for reading, compiling and opening PDFs.</p>
-<section><h2>Viewer</h2><p>Render the application’s built-in sample without using a personal file.</p>
-<button id="sample">View built-in sample</button>
-<canvas id="page" aria-label="Rendered sample PDF page" hidden></canvas>
-</section>
-<section><h2>Opener</h2><p>Document opening requires a verified scan. No scanner is connected in this build.</p>
-<button id="choose">Choose a PDF</button>
-</section>
-<section><h2>Compiler</h2><p>Not connected in this build.</p></section>
-<p id="status" role="status" aria-live="polite"></p>
-</main><script type="module" src="./renderer.js"></script></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Magic Desktop</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <button type="button" class="skip" id="skip-preview">Skip to preview</button>
+  <header class="top">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><div><h1>PDF Magic</h1><p>Desktop workspace</p></div></div>
+    <label class="theme">Appearance <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </header>
+  <main>
+    <div class="layout">
+      <aside aria-label="Tools" class="tools">
+        <p class="eyebrow">Workspace</p>
+        <section aria-labelledby="viewer-title" class="tool active-tool">
+          <h2 id="viewer-title">Viewer</h2><p>Try the viewer with a built-in PDF.</p>
+          <button type="button" id="sample" class="primary">View built-in sample</button>
+        </section>
+        <section aria-labelledby="opener-title" class="tool">
+          <h2 id="opener-title">Opener</h2><p id="opener-note">No scanner is connected. A selected file stays unopened.</p>
+          <button type="button" id="choose" aria-describedby="opener-note">Choose a PDF</button>
+        </section>
+        <section aria-labelledby="compiler-title" class="tool">
+          <h2 id="compiler-title">Compiler</h2><p>Not connected in this build.</p>
+        </section>
+      </aside>
+      <section id="workspace" tabindex="-1" aria-labelledby="preview-title" class="preview">
+        <div class="preview-bar">
+          <div><p class="eyebrow">Viewer</p><h2 id="preview-title">Document preview</h2></div>
+          <label class="zoom">Zoom
+            <select id="zoom" disabled>
+              <option value="fit">Fit</option><option value="actual">100%</option><option value="large">150%</option><option value="largest">200%</option>
+            </select>
+          </label>
+        </div>
+        <div id="surface" class="surface" data-zoom="fit" tabindex="0" role="region" aria-label="PDF page">
+          <div id="empty" class="empty"><span class="page-icon" aria-hidden="true">▤</span><h3 id="preview-state">No document open</h3><p id="preview-detail">Choose “View built-in sample” to see a page without selecting a personal file.</p></div>
+          <canvas id="page" aria-label="Rendered sample PDF page" hidden></canvas>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true">Ready. No personal file is open.</p>
+      </section>
+    </div>
+    <footer>Local by design. This build previews only the built-in PDF.</footer>
+  </main>
+  <script type="module" src="./renderer.js"></script>
+</body>
 </html>
