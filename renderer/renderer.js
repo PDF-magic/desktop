@@ -74,3 +74,98 @@ choose.addEventListener("click", async () => {
     if (document.activeElement === document.body) choose.focus();
   }
 });
+
+const libraryChoose = document.getElementById("library-choose");
+const libraryFolder = document.getElementById("library-folder");
+const folderName = document.getElementById("folder-name");
+const libraryStatus = document.getElementById("library-status");
+const libraryContents = document.getElementById("library-contents");
+
+function paintLibrary(catalog) {
+  const groups = [{ id: null, name: "Unfiled" }, ...catalog.folders];
+  libraryContents.replaceChildren();
+  for (const group of groups) {
+    const section = document.createElement("section");
+    section.className = "library-group";
+    const heading = document.createElement("h3");
+    heading.textContent = group.name;
+    section.append(heading);
+    const documents = catalog.documents.filter(doc => doc.folderId === group.id);
+    if (!documents.length) {
+      const note = document.createElement("p");
+      note.textContent = "No PDFs in this folder.";
+      section.append(note);
+    } else {
+      const list = document.createElement("ul");
+      for (const doc of documents) {
+        const item = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = doc.name + " · Unverified";
+        const moveTo = document.createElement("select");
+        moveTo.setAttribute("aria-label", "Move " + doc.name + " to folder");
+        moveTo.dataset.documentId = doc.id;
+        for (const folder of groups) {
+          const option = document.createElement("option");
+          option.value = folder.id ?? "";
+          option.textContent = folder.name;
+          moveTo.append(option);
+        }
+        moveTo.value = doc.folderId ?? "";
+        moveTo.disabled = groups.length < 2;
+        moveTo.addEventListener("change", async () => {
+          moveTo.disabled = true;
+          const result = await window.magicDesktop.libraryMove(doc.id, moveTo.value || null).catch(() => null);
+          if (showLibraryResult(result, "PDF moved.", "Could not move this PDF.")) {
+            Array.from(libraryContents.querySelectorAll("select")).find(select => select.dataset.documentId === doc.id)?.focus();
+          } else {
+            moveTo.disabled = false;
+            moveTo.value = doc.folderId ?? "";
+          }
+        });
+        item.append(name, moveTo);
+        list.append(item);
+      }
+      section.append(list);
+    }
+    libraryContents.append(section);
+  }
+}
+
+function showLibraryResult(result, success, failure) {
+  if (result?.catalog) {
+    paintLibrary(result.catalog);
+    libraryStatus.textContent = success;
+    return true;
+  }
+  libraryStatus.textContent = result?.cancelled ? "No files selected." : failure;
+  return false;
+}
+const importError = "Could not import these files. Select up to 8 PDFs under 32 MiB each. Nothing was imported.";
+libraryChoose.addEventListener("click", async () => {
+  libraryChoose.disabled = true;
+  libraryStatus.textContent = "Waiting for the file chooser.";
+  try {
+    showLibraryResult(await window.magicDesktop.libraryChoose(), "PDFs copied to Unfiled.", importError);
+  } catch { libraryStatus.textContent = importError; }
+  finally {
+    libraryChoose.disabled = false;
+    if (document.activeElement === document.body) libraryChoose.focus();
+  }
+});
+libraryFolder.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = libraryFolder.querySelector("button");
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const result = await window.magicDesktop.libraryFolder(folderName.value);
+    if (showLibraryResult(result, "Folder created.", "Could not create the folder. Choose a unique name.")) folderName.value = "";
+  } catch { libraryStatus.textContent = "Could not create the folder."; }
+  finally { button.disabled = false; folderName.focus(); }
+});
+if (window.magicDesktop?.libraryList) {
+  window.magicDesktop.onLibraryDrop(result => showLibraryResult(result, "PDFs copied to Unfiled.", importError));
+  void window.magicDesktop.libraryList().then(result =>
+    showLibraryResult(result, "", "This library could not be read. No files were changed."),
+  () => { libraryStatus.textContent = "This library could not be read."; });
+}

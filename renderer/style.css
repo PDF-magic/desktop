@@ -63,3 +63,18 @@ footer { padding: .9rem .25rem; color: var(--muted); font-size: .78rem; }
   .layout { grid-template-columns: minmax(0, 1fr); }
   .surface { height: clamp(14rem, 47vh, 24rem); }
 }
+
+.library { margin-top: 1rem; padding: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .95rem; }
+.library-heading { margin-bottom: .75rem; }
+.library-drop { border: 2px dashed var(--line); border-radius: .65rem; padding: .75rem; background: var(--tint); }
+.library-drop p + p { color: var(--muted); font-size: .85rem; margin-block: .25rem .55rem; }
+.library-form { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-block: .85rem .45rem; }
+.library-form input { max-width: 100%; font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .4rem .55rem; }
+.library-status { min-height: 1.5rem; color: var(--muted); font-size: .85rem; }
+.library-group { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .65rem; overflow-wrap: anywhere; }
+.library-group h3 { font-size: .95rem; }
+.library-group ul { padding: 0; margin: .4rem 0; list-style: none; }
+.library-group li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem .75rem; padding: .35rem 0; }
+.library-group li span { min-width: 0; }
+.library-group select { max-width: 100%; }
+.library-group p { color: var(--muted); font-size: .85rem; }
