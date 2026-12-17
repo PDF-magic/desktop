@@ -73,8 +73,36 @@ footer { padding: .9rem .25rem; color: var(--muted); font-size: .78rem; }
 .library-status { min-height: 1.5rem; color: var(--muted); font-size: .85rem; }
 .library-group { margin-top: .75rem; border-top: 1px solid var(--line); padding-top: .65rem; overflow-wrap: anywhere; }
 .library-group h3 { font-size: .95rem; }
-.library-group ul { padding: 0; margin: .4rem 0; list-style: none; }
-.library-group li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .45rem .75rem; padding: .35rem 0; }
-.library-group li span { min-width: 0; }
-.library-group select { max-width: 100%; }
+.document-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: .75rem; padding: 0; margin: .55rem 0 .25rem; list-style: none;
+}
+.document-card {
+  display: grid; grid-template-rows: auto 1fr auto; min-width: 0;
+  overflow: hidden; border: 1px solid var(--line); border-radius: .8rem;
+}
+.document-artwork {
+  display: grid; place-items: center; min-height: 5rem; background: var(--tint); border-bottom: 1px solid var(--line);
+}
+.document-glyph {
+  display: grid; align-items: end; justify-items: center; position: relative;
+  width: 2.4rem; height: 3rem; border: 1px solid var(--line); border-radius: .2rem .5rem .2rem .2rem;
+  background: var(--panel); color: var(--accent); padding-bottom: .28rem; font-size: .61rem; font-weight: 750;
+  letter-spacing: .07em; box-shadow: 0 3px 7px #110b2324;
+}
+.document-glyph::after {
+  content: ""; position: absolute; top: 0; right: 0; width: .65rem; height: .65rem; border-radius: 0 .5rem 0 .2rem;
+  border: solid var(--line); border-width: 0 0 1px 1px; background: var(--surface);
+}
+.document-details { padding: .55rem .7rem; }
+.document-details h4 { margin: 0 0 .2rem; font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
+.document-details .document-badge {
+  display: inline-block; margin-top: .35rem; background: var(--tint); color: var(--text);
+  padding: .13rem .38rem; border-radius: .35rem; font-size: .73rem;
+}
+.document-move {
+  display: grid; gap: .2rem; min-width: 0; padding: .48rem .7rem .65rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .77rem;
+}
+.document-move select { width: 100%; min-width: 0; }
 .library-group p { color: var(--muted); font-size: .85rem; }

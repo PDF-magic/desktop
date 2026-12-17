@@ -97,10 +97,30 @@ function paintLibrary(catalog) {
       section.append(note);
     } else {
       const list = document.createElement("ul");
+      list.className = "document-cards";
       for (const doc of documents) {
         const item = document.createElement("li");
-        const name = document.createElement("span");
-        name.textContent = doc.name + " · Unverified";
+        item.className = "document-card";
+        const artwork = document.createElement("div");
+        artwork.className = "document-artwork";
+        artwork.setAttribute("aria-hidden", "true");
+        const glyph = document.createElement("span");
+        glyph.className = "document-glyph";
+        glyph.textContent = "PDF";
+        artwork.append(glyph);
+        const details = document.createElement("div");
+        details.className = "document-details";
+        const name = document.createElement("h4");
+        name.textContent = doc.name;
+        const metadata = document.createElement("p");
+        const size = doc.bytes < 1024 ? doc.bytes + " B" : doc.bytes < 1048576 ?
+          new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(doc.bytes / 1024) + " KiB" :
+          new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(doc.bytes / 1048576) + " MiB";
+        metadata.textContent = group.name + " · " + size;
+        const badge = document.createElement("p");
+        badge.className = "document-badge";
+        badge.textContent = "Unverified · No preview";
+        details.append(name, metadata, badge);
         const moveTo = document.createElement("select");
         moveTo.setAttribute("aria-label", "Move " + doc.name + " to folder");
         moveTo.dataset.documentId = doc.id;
@@ -122,7 +142,10 @@ function paintLibrary(catalog) {
             moveTo.value = doc.folderId ?? "";
           }
         });
-        item.append(name, moveTo);
+        const label = document.createElement("label");
+        label.className = "document-move";
+        label.append("Move to", moveTo);
+        item.append(artwork, details, label);
         list.append(item);
       }
       section.append(list);
