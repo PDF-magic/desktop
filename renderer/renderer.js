@@ -1,3 +1,5 @@
+import { BUILT_IN_DIGEST, createThumbnailer } from "./thumbnail.js";
+
 // Load the PDF engine only for the fixed built-in sample.
 const sample = document.getElementById("sample");
 const status = document.getElementById("status");
@@ -94,6 +96,41 @@ async function renderSample() {
     return pdf.numPages;
   } finally { void loading?.destroy().catch(() => {}); }
 }
+const sampleApproval = Symbol("app-generated sample");
+const thumbnailer = createThumbnailer({
+  getApproval: async id => id === sampleApproval ?
+    { digest: BUILT_IN_DIGEST, bytes: new Uint8Array(await window.magicDesktop.sample()) } : null,
+  isCurrent: (id, approval) => id === sampleApproval && approval.digest === BUILT_IN_DIGEST
+});
+async function showSampleThumbnail() {
+  const image = document.getElementById("sample-thumbnail");
+  const placeholder = document.getElementById("sample-placeholder");
+  const thumbnail = await thumbnailer(sampleApproval);
+  if (!thumbnail) {
+    placeholder.textContent = "Preview unavailable";
+    return;
+  }
+  const url = URL.createObjectURL(thumbnail);
+  image.addEventListener("load", () => {
+    image.hidden = false;
+    placeholder.hidden = true;
+    URL.revokeObjectURL(url);
+  }, { once: true });
+  image.addEventListener("error", () => {
+    placeholder.textContent = "Preview unavailable";
+    URL.revokeObjectURL(url);
+  }, { once: true });
+  image.src = url;
+}
+if ("IntersectionObserver" in globalThis) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    void showSampleThumbnail();
+  });
+  observer.observe(sample);
+} else void showSampleThumbnail();
+
 sample.addEventListener("click", async () => {
   const version = ++selectionVersion;
   selected = { kind: "sample" };
@@ -177,11 +214,11 @@ function paintLibrary() {
         updateCategoryControl(doc);
         if (matchMedia("(max-width: 40rem)").matches) workspace.focus();
       });
-      const glyph = document.createElement("span");
-      glyph.className = "document-glyph";
-      glyph.setAttribute("aria-hidden", "true");
-      glyph.textContent = "PDF";
-      artwork.append(glyph);
+      const placeholder = document.createElement("span");
+      placeholder.className = "document-placeholder";
+      placeholder.textContent = "Preview unavailable";
+      placeholder.setAttribute("aria-hidden", "true");
+      artwork.append(placeholder);
       const details = document.createElement("div");
       details.className = "document-details";
       const name = document.createElement("h4");

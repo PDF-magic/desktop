@@ -35,7 +35,13 @@
         </div>
         <p id="library-status" class="library-status" role="status" aria-live="polite"></p>
         <div id="library-contents"></div>
-        <div class="library-sample"><button type="button" id="sample" aria-pressed="false">Preview built-in sample</button></div>
+        <section class="library-sample" aria-labelledby="sample-label">
+          <h3 id="sample-label">Built-in sample</h3>
+          <button type="button" id="sample" class="document-artwork" aria-pressed="false" aria-controls="workspace" aria-label="Preview built-in sample">
+            <span id="sample-placeholder" class="document-placeholder">Preparing page 1 preview</span>
+            <img id="sample-thumbnail" alt="First page of the built-in PDF" hidden>
+          </button>
+        </section>
       </section>
       <section id="workspace" tabindex="-1" aria-labelledby="preview-title" class="preview">
         <div class="preview-bar">
