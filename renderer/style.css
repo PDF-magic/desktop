@@ -76,16 +76,12 @@ footer { padding: .9rem .25rem; color: var(--muted); font-size: .78rem; }
 .document-artwork {
   display: grid; place-items: center; min-height: 5rem; background: var(--tint); border-bottom: 1px solid var(--line);
 }
-.document-glyph {
-  display: grid; align-items: end; justify-items: center; position: relative;
-  width: 2.4rem; height: 3rem; border: 1px solid var(--line); border-radius: .2rem .5rem .2rem .2rem;
-  background: var(--panel); color: var(--accent); padding-bottom: .28rem; font-size: .61rem; font-weight: 750;
-  letter-spacing: .07em; box-shadow: 0 3px 7px #110b2324;
+.document-placeholder {
+  color: var(--muted); font-size: .76rem; text-align: center; padding: .5rem;
 }
-.document-glyph::after {
-  content: ""; position: absolute; top: 0; right: 0; width: .65rem; height: .65rem; border-radius: 0 .5rem 0 .2rem;
-  border: solid var(--line); border-width: 0 0 1px 1px; background: var(--surface);
-}
+.library-sample h3 { font-size: .82rem; margin-bottom: .4rem; }
+.library-sample #sample { width: min(100%, 15rem); min-height: 6rem; padding: .45rem; }
+#sample-thumbnail { display: block; max-width: 100%; max-height: 10rem; object-fit: contain; }
 .document-details { padding: .55rem .7rem; }
 .document-details h4 { margin: 0 0 .2rem; font-size: .88rem; font-weight: 700; overflow-wrap: anywhere; }
 .document-details .document-badge {
